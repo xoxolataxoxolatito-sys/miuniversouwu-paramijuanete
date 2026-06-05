@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Universo 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CONTENEDOR DONDE SE CREARÁ EL UNIVERSO 3D -->
+    <div id="canvas-container"></div>
+    
+    <!-- TEXTO FLOTANTE -->
+    <div class="overlay-text">Desliza para explorar nuestro universo &lt;3</div>
+
+    <!-- REPRODUCTOR DE AUDIO OCULTO -->
+    <!-- Cambia "cancion.mp3" por el nombre exacto de tu archivo de música -->
+    <audio id="bg-music" loop>
+        <source src="uwu/TV Girl - Lovers Rock  Sub Español - Inglés.mp3" type="audio/mpeg">
+        Tu navegador no soporta este audio.
+    </audio>
+
+    <!-- Cargamos Three.js y los controles -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Script para activar la música automáticamente al venir de la página de inicio -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const music = document.getElementById('bg-music');
+            music.volume = 0.5; // Ajusta el volumen aquí (0.0 es silencio, 1.0 es al máximo)
+            
+            // Intentar reproducir apenas cargue la escena
+            document.body.addEventListener('click', () => {
+                music.play();
+            }, { once: true }); // Solo se activa con el primer clic si hiciera falta
+            
+            // Intento automático automático
+            music.play().catch(error => {
+                console.log("Esperando interacción para sonar...");
+            });
+        });
+    </script>
+</body>
+</html>
